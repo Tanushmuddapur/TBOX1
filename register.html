@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TBOX | Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+body{
+background:#0e0e0e;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+background:#1a1a1a;
+padding:40px;
+width:380px;
+border-radius:12px;
+box-shadow:0 0 25px #00ff00;
+animation:fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#00ff00;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:none;
+border-radius:5px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#00ff00;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00cc00;
+}
+
+.login-link{
+margin-top:15px;
+text-align:center;
+font-size:13px;
+}
+
+.login-link a{
+color:#00ff00;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Create TBOX Account</h2>
+
+<form onsubmit="registerUser(event)">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<div class="login-link">
+Already have an account? <a href="login.html">Login</a>
+</div>
+
+</div>
+
+<script>
+function registerUser(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+
+// Just save name (optional)
+localStorage.setItem("tboxUserName", name);
+
+alert("Registration Successful 🎉");
+
+window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TBOX Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:#0e0e0e;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 50px;
+    height:70px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff00;
+}
+
+/* CONTAINER */
+.container{
+    padding:60px 80px;
+}
+
+/* PRODUCT SUMMARY */
+.summary{
+    background:#1a1a1a;
+    padding:30px;
+    border-radius:8px;
+    margin-bottom:40px;
+}
+
+.summary h2{
+    margin-bottom:20px;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00ff00;
+    font-weight:bold;
+}
+
+/* FORM */
+.form-section{
+    background:#1a1a1a;
+    padding:30px;
+    border-radius:8px;
+}
+
+.form-section h2{
+    margin-bottom:20px;
+}
+
+form{
+    display:grid;
+    gap:15px;
+}
+
+input, select{
+    padding:10px;
+    border-radius:5px;
+    border:none;
+    outline:none;
+}
+
+button{
+    padding:12px;
+    background:#00ff00;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button:hover{
+    box-shadow:0 0 15px #00ff00;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+    margin-top:40px;
+    color:#888;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+    .container{
+        padding:40px 20px;
+    }
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 50px;
+    height:70px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff00;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00ff00;
+}
+
+.cart-link {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+.cart-link:hover {
+  color: green;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">TBOX</div>
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="gamepass.html">Game Pass</a>
+        <a href="games.html">Games</a>
+        <a href="devices.html">Devices</a>
+        <a href="support.html">Support</a>
+    </div>
+
+    <div class="nav-right">
+            <input type="text" placeholder="Search">
+            <a href="addToCart.html" class="cart-link">Cart 🛒</a>
+        </div>
+</nav>
+
+<div class="container">
+
+<!-- PRODUCT SUMMARY -->
+<div class="summary">
+    <h2>Order Summary</h2>
+    <div class="summary-item">
+        <span>Red Dead Redemption 2</span>
+        <span class="price">$59.99</span>
+    </div>
+    <div class="summary-item">
+        <span>Quantity</span>
+        <span>1</span>
+    </div>
+    <hr style="margin:15px 0; border:1px solid #333;">
+    <div class="summary-item">
+        <strong>Total</strong>
+        <strong class="price">$59.99</strong>
+    </div>
+</div>
+
+<!-- BILLING FORM -->
+<div class="form-section">
+    <h2>Billing Details</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="text" placeholder="Address" required>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="Postal Code" required>
+
+        <h3>Payment Method</h3>
+
+        <select required>
+            <option value="">Select Payment Method</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>UPI</option>
+            <option>Net Banking</option>
+        </select>
+
+        <input type="text" placeholder="Card / UPI Details" required>
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+</div>
+
+<footer class="footer">
+© 2026 TBOX Checkout | Built by Tanush
+</footer>
+
+</body>
+</html>

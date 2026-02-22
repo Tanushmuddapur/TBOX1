@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TBOX | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+body{
+background:#0e0e0e;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+background:#1a1a1a;
+padding:40px;
+width:350px;
+border-radius:12px;
+box-shadow:0 0 25px #00ff00;
+animation:fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#00ff00;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:none;
+border-radius:5px;
+outline:none;
+}
+
+.password-box{
+position:relative;
+}
+
+.password-box span{
+position:absolute;
+right:10px;
+top:10px;
+cursor:pointer;
+color:#00ff00;
+font-size:14px;
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px;
+margin-bottom:15px;
+}
+
+.options label{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.options a{
+color:#00ff00;
+text-decoration:none;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#00ff00;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00cc00;
+}
+
+.signup{
+margin-top:15px;
+text-align:center;
+font-size:13px;
+}
+
+.signup a{
+color:#00ff00;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>TBOX Login</h2>
+
+<form onsubmit="loginUser(event)">
+
+<input type="email" id="email" placeholder="Email Address" required>
+
+<div class="password-box">
+<input type="password" id="password" placeholder="Password" required>
+<span onclick="togglePassword()" id="toggleText">Show</span>
+</div>
+
+<div class="options">
+<label>
+<input type="checkbox" id="rememberMe">
+Remember me
+</label>
+<a href="#">Forgot?</a>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="signup">
+Don't have an account? <a href="register.html">Register</a>
+</div>
+
+</div>
+
+<script>
+
+// Auto fill remembered email
+window.onload = function(){
+let rememberedEmail = localStorage.getItem("rememberedEmail");
+if(rememberedEmail){
+document.getElementById("email").value = rememberedEmail;
+document.getElementById("rememberMe").checked = true;
+}
+}
+
+// Show / Hide password
+function togglePassword(){
+let pass = document.getElementById("password");
+let text = document.getElementById("toggleText");
+
+if(pass.type === "password"){
+pass.type = "text";
+text.innerText = "Hide";
+}else{
+pass.type = "password";
+text.innerText = "Show";
+}
+}
+
+// Updated Login Function
+function loginUser(e){
+e.preventDefault();
+
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+let remember = document.getElementById("rememberMe").checked;
+
+if(email.trim() !== "" && password.trim() !== ""){
+
+    if(remember){
+        localStorage.setItem("rememberedEmail", email);
+    }else{
+        localStorage.removeItem("rememberedEmail");
+    }
+
+    alert("Login Successful 🎮");
+    window.location.href = "home.html";
+
+}else{
+    alert("Please enter email and password ❌");
+}
+
+}
+</script>
+
+</body>
+</html>

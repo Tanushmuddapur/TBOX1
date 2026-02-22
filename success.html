@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TBOX | Payment Successful</title>
+
+<style>
+body{
+background:#0e0e0e;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:"Segoe UI",Arial;
+text-align:center;
+margin:0;
+}
+
+.container{
+background:#1a1a1a;
+padding:40px;
+border-radius:12px;
+box-shadow:0 0 25px white;
+width:450px;
+animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{
+color:#00ff00;
+margin-bottom:15px;
+}
+
+p{
+margin-bottom:15px;
+color:#ccc;
+font-size:15px;
+}
+
+.video-box{
+margin:20px 0;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 20px #00ff00;
+}
+
+video{
+width:100%;
+border-radius:10px;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-top:20px;
+}
+
+.buttons a{
+flex:1;
+padding:10px;
+background:#00ff00;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:5px;
+transition:0.3s;
+}
+
+.buttons a:hover{
+background:#00cc00;
+}
+
+.countdown{
+margin-top:15px;
+font-size:14px;
+color:#aaa;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>✅ Payment Successful!</h1>
+
+<p>Your order has been confirmed successfully.</p>
+<p>📦 Your delivery will arrive within 3-5 business days.</p>
+
+<div class="video-box">
+<video autoplay controls>
+    <source src="_paytm_Intro_Animation_With_Sound_Fx_1080P.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+</div>
+
+<div class="buttons">
+    <a href="home.html">🏠 Back to Home</a>
+    <a href="games.html">🎮 Continue Shopping</a>
+</div>
+
+<div class="countdown">
+Redirecting to Home in <span id="timer">21</span> seconds...
+</div>
+
+</div>
+
+<script>
+let time = 21;
+let timer = document.getElementById("timer");
+
+let countdown = setInterval(function(){
+time--;
+timer.textContent = time;
+
+if(time <= 0){
+clearInterval(countdown);
+window.location.href = "home.html";
+}
+},1000);
+</script>
+
+</body>
+</html>

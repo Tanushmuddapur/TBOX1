@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TBOX Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+body{
+background:#0e0e0e;
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+background:#111;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#00ff00;
+font-size:22px;
+font-weight:bold;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.navbar a:hover{
+color:#00ff00;
+}
+
+/* CONTAINER */
+.container{
+padding:50px;
+max-width:1000px;
+margin:auto;
+}
+
+/* CART ITEM */
+.cart-item{
+background:#1a1a1a;
+padding:20px;
+margin-bottom:15px;
+border-radius:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+transition:0.3s;
+}
+
+.cart-item:hover{
+box-shadow:0 0 15px rgba(0,255,0,0.3);
+}
+
+.game-info{
+flex:1;
+}
+
+.qty-controls{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.qty-controls button{
+width:30px;
+height:30px;
+background:#00ff00;
+border:none;
+font-weight:bold;
+cursor:pointer;
+border-radius:4px;
+}
+
+.remove-btn{
+background:red;
+border:none;
+padding:6px 12px;
+color:white;
+cursor:pointer;
+border-radius:4px;
+}
+
+/* BILL SECTION */
+.bill{
+margin-top:30px;
+background:#111;
+padding:20px;
+border-radius:8px;
+}
+
+.bill h2{
+margin-bottom:15px;
+}
+
+.total{
+font-size:22px;
+color:#00ff00;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* BUTTONS */
+.buy-more-btn,
+.clear-btn,
+.checkout-btn{
+margin-top:20px;
+padding:10px 20px;
+background:#00ff00;
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:5px;
+margin-right:10px;
+transition:0.3s;
+}
+
+.checkout-btn:hover,
+.buy-more-btn:hover,
+.clear-btn:hover{
+background:#00cc00;
+transform:scale(1.05);
+}
+
+.checkout-btn:disabled{
+background:gray;
+cursor:not-allowed;
+transform:none;
+}
+
+.empty{
+margin-top:30px;
+font-size:18px;
+color:#aaa;
+}
+
+/* BUTTON ALIGNMENT */
+.button-group{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.left-buttons{
+display:flex;
+gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">TBOX CART</div>
+<a href="games.html">← Buy More Games</a>
+<a href="devices.html">← Buy More Devices</a>
+</nav>
+
+<div class="container">
+<h1>Your Cart 🛒</h1>
+
+<div id="cart-items"></div>
+
+<div class="bill">
+<h2>Bill Summary</h2>
+<div id="bill-details"></div>
+<div class="total" id="cart-total"></div>
+</div>
+
+<div class="button-group">
+    <div class="left-buttons">
+        <button class="buy-more-btn" onclick="window.location.href='games.html'">Buy More</button>
+        <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+
+    <a href="checkout.html"><button class="checkout-btn" id="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button></a>
+</div>
+
+</div>
+
+<script>
+
+function displayCart(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cart-items");
+let billDetails = document.getElementById("bill-details");
+let total = 0;
+
+container.innerHTML="";
+billDetails.innerHTML="";
+
+if(cart.length===0){
+container.innerHTML="<p class='empty'>Your cart is empty.</p>";
+document.getElementById("cart-total").innerHTML="";
+document.getElementById("checkout-btn").disabled = true;
+return;
+}
+
+cart.forEach((item,index)=>{
+let itemTotal = item.price * item.quantity;
+total += itemTotal;
+
+container.innerHTML += `
+<div class="cart-item">
+<div class="game-info">
+<strong>${item.name}</strong><br>
+$${item.price.toFixed(2)} × ${item.quantity}
+</div>
+
+<div class="qty-controls">
+<button onclick="decreaseQty(${index})">-</button>
+<span>${item.quantity}</span>
+<button onclick="increaseQty(${index})">+</button>
+</div>
+
+<button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+</div>
+`;
+
+billDetails.innerHTML += `
+<p>${item.name} (${item.quantity}) = $${itemTotal.toFixed(2)}</p>
+`;
+});
+
+document.getElementById("cart-total").innerHTML =
+"Grand Total: $" + total.toFixed(2);
+
+document.getElementById("checkout-btn").disabled = false;
+}
+
+function increaseQty(index){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart[index].quantity += 1;
+localStorage.setItem("cart", JSON.stringify(cart));
+displayCart();
+}
+
+function decreaseQty(index){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+if(cart[index].quantity > 1){
+cart[index].quantity -= 1;
+}else{
+cart.splice(index,1);
+}
+localStorage.setItem("cart", JSON.stringify(cart));
+displayCart();
+}
+
+function removeItem(index){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.splice(index,1);
+localStorage.setItem("cart", JSON.stringify(cart));
+displayCart();
+}
+
+function clearCart(){
+if(confirm("Are you sure you want to clear the cart?")){
+localStorage.removeItem("cart");
+displayCart();
+}
+}
+
+function goToCheckout(){
+window.location.href = "checkout.html";
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

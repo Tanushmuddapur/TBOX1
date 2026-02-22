@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TBOX Devices</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:#0e0e0e;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 50px;
+    height:70px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff00;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00ff00;
+}
+
+/* HERO */
+.hero{
+    height:350px;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=1500&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:45px;
+}
+
+/* DEVICES GRID */
+.devices{
+    padding:60px 80px;
+}
+
+.devices h2{
+    margin-bottom:40px;
+    font-size:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#1a1a1a;
+    border-radius:8px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(0,255,0,0.4);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content p{
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00ff00;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.card button{
+    padding:8px 15px;
+    background:#00ff00;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+    margin-top:40px;
+    color:#888;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:10px;
+    }
+    .devices{
+        padding:40px 20px;
+    }
+}
+
+.cart-link {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+.cart-link:hover {
+  color: green;
+}
+
+.slider{
+    position:relative;
+    width:100%;
+    height:220px;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+</style>
+</head>
+
+<script>
+
+function addToCart(name, price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let existing = cart.find(item => item.name === name);
+
+if(existing){
+    existing.quantity += 1;
+}else{
+    cart.push({name:name, price:price, quantity:1});
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+updateCartCount();
+
+alert(name + " added to cart 🛒");
+}
+
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let totalItems = 0;
+
+cart.forEach(item => {
+    totalItems += item.quantity;
+});
+
+let counter = document.getElementById("cart-count");
+if(counter){
+    counter.innerText = totalItems;
+}
+}
+
+window.onload = function(){
+updateCartCount();
+};
+
+</script>
+
+<script>
+let slides = document.querySelectorAll(".slider .slide");
+let current = 0;
+
+setInterval(function(){
+
+    slides[current].classList.remove("active");
+
+    current++;
+    if(current >= slides.length){
+        current = 0;
+    }
+
+    slides[current].classList.add("active");
+
+}, 5000); // 5000ms = 5 seconds
+</script>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">TBOX</div>
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="gamepass.html">Game Pass</a>
+        <a href="games.html">Games</a>
+        <a href="support.html">Support</a>
+    </div>
+
+    <div class="nav-right">
+            <input type="text" placeholder="Search">
+            <a href="addtocart.html" class="cart-link">
+Cart 🛒 (<span id="cart-count">0</span>)
+</a>
+        </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>TBOX GAMING DEVICES</h1>
+</section>
+
+<!-- DEVICES SECTION -->
+<section class="devices">
+<h2>Gaming Hardware</h2>
+
+<div class="grid">
+
+<!-- Console -->
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/61rApRFkOeL.jpg">
+<div class="card-content">
+<h3>TBOX Series X Console</h3>
+<p>Next-generation gaming console with ultra-fast SSD and 4K performance.</p>
+<div class="price">$499.99</div>
+<button onclick="addToCart('TBOX Series X Console', 499.99)">Buy Now</button>
+</div>
+</div>
+
+<!-- Controller -->
+<div class="card">
+<img src="data:image/jpeg;base64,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">
+<div class="card-content">
+<h3>TBOX Wireless Controller</h3>
+<p>Precision control with responsive triggers and ergonomic design.</p>
+<div class="price">$59.99</div>
+<button onclick="addToCart('TBOX Wireless Controller', 59.99)">Buy Now</button>
+</div>
+</div>
+
+<!-- Headset -->
+<div class="card">
+<img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUTExMVFhUXGBkYGRUYGBgVFRUXGBcWGBgVFRUYHSggGholHRUXITEhJSkrLi4uFyIzODMsNygtLisBCgoKDg0OGxAQGysmICUvKy8tLy4tLS0tLSstLS4tLS4tLysrLy04Ky0tKystLS4tNS0tLS0tKysrLTctLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABQYDBAcCAQj/xABEEAABAwEFBAcFBgQFAwUAAAABAAIDEQQFEiExBkFRYQcTInGBkaEyQlKxwRQjYnLR8DOCkuEkQ5OywlOi8RUWY4Pi/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAEDBAIFBv/EAC8RAAICAQEECAcBAQEAAAAAAAABAgMRIQQSMVETQWGBscHR8AUiIzJxkaHhFRT/2gAMAwEAAhEDEQA/AO0oiIAiIgCIiAIiIAiIgCIiAIiIAi+Erw56EZPZK8F60bXeDGAkkZakmgHeVX59oTIcMLXSn8NWs8TqfktFdEp8DNdtddX3P34llntrG+04A8NT5DNab75YNA8/y0/3UUPFddsf7T2RD4WgErL/AO2PitEp7jhHlVXqqmP3S/RVHaLZ/bB47cLzz/CRF+x7w8fy1+RK2rNecb8mvBPDR39JzUE/Zwj2LRIPzAPHqtC12SWMfeMD2/GwE05luo7wu1RTPSMvff6lvTSX3LHvs9C8NesgKptgvORgBB6yPgTVwH4XfQ+itFktLXtDmmoP7oeay3bPKsuhYpG2i8hy9LOWBERAEREAREQBERAEREAREQBERAEREAXwlCVrzzAD6bzyClHMpJI9SygCpKrG0G0rYj1bQXyO9mJvtH8xGg5LQvu/5JJfs1lGOY+073Ihvz48/wDwpbZzZtlnGInrJnZulOZJOobwCvjux1Z5s77L5blXDrZG2DZ2WciS2Oy1ELcmt71a7LZGMbhY0NHACi0L52ksdjH+ItEcZ+Emrz3MbV3oqnaumGwCoijnk/Fgwt9TVRO6U9GaKdlhVqtX1vrZ0CRwaKkgAbzkB4qKtl7tb7La83HA35VPl4rn1s6SmPzEcgPFwyb+VrTl8+ZUhcUljtZHWWwOef8AKNYs+AxgYvBXVQqSzORVbbdvbsIen79Mkna9pjp1jR+RtT/3V+S1RfRd783h2fQAK3WS5II/ZiaOZFT5lb7YqK7/ANNMfth4egjRe/ukv034soFntLGGrS6hPaa4Hf7wNNeI3qYitJhONnaY7VtaZ8QeP74KyyWcHUA94qoC3WTAS0eyc28hw8D6ELpXxteGiHXOtcfxhYw/6SlgvaOQ4c2u+F2RPduKkmuVJbhcAx2RGh9Rnx/RTFz3k7F1Up7XuP8AjHA/iHqs91CWsTuna08KT7+3kyxIsbHLIsRuTCIiEhERAEREAREQBERAEREAXwr6scjkDPE0lAqRtHfMssv2Sy5zOye8ezE3fnuPE/2W3tffzo8MMIxTy5MaNRXLEtCS0Wa5rIZZ3Y5pNQPbmk1wMr7ormd2u8BdJ4PMtlLaJ9HDguL8iUssFkuuzGSWQNGr5Xe1I7g0ak8Ghcw2o6UrVasUdjBs0GnWf5zxxqPYHIZ81Vdor8nt0vX2p2Q/hwj2I28Gj5k5n0UNPaichkFDeTdXVGEd2JmeWNJc4l7zmXOOIk8STvXw287gtElfWqC032Xi/gsrbfX2gtOJi2oolOSMFy2V6QrVZaNDuui/6bych+B2rflyXZ9mdqrNbW/dOo+lTE7J44kD3m8x40X5tNirmMjxXuy2mSJwIcWPaate0lpaeII0UEn6qcFG3tDVoPA+hyPzB8FzzYzpVBpDbsj7ItAGVdPvWDT8zcuIGq6TaXtfEXMIc1zSWuBBByqCCNV3CWHko2hZgyv2GIOe5rhUOqCOYzBB3HI5rXttnIqwntNo5j9K8D31yK2onUlPAlp9c/kt6+bNiYXAdplT3j3m+I9QFrdjjLJ87GLspljis9696rtM9yW/rYw4+0MnDg4frqpVpVLuO04LRT3ZPnqD8/6lcoys90d2R6vwva+npTfFaP8AK9eJkREVJ6gREQBERAEREAREQBEXwoD44qF2ivdlnidI86aD4nHRo/egUpPJQfvNc6vCdlstLnyuAsVkBfI4+y8jM141I04N5oZ9olLd3Y8WeLFa2WOGS9bdnLJlFH7xDh2WMB0c4eTR3rk1+3zNbJnWm0mrjkxg9mNm5rRw9Scytza7aV94WgzPBbEyrYYvhbXU/iNAT3Abgq1aJqlDqimNUd1Hm0TkrWLl6K8UQuPTVsRRrHG1bUTdANSQABmSToABmTyQGeJilrpsEs7+rhidI/4WipHN25o5mgV22L6KZZQ2W3F0MeogGUzh/wDI7/LHIdrm1dguu7IbPGIoI2RsHutFKni46uPM1KA5RdXRZa3gGaSOH8OcrxyIaQ3ycVI3j0RB0ZDLTV9MsUeFpPeHEjvoV1FEB+U73u+ayzuimaWSNoHA7/heDvaQNRwVl2S2qtFkyYcUR9qJ3sGupb8DuY8QV0nph2aFpsZnaPvbOC6u90Wr2nkKYuVDxK4xdRxU8B9FKK7XiJ3V4pR34R8nKyEKo2uUjFwa0fJ1VM7K34y2Wdszcney9la4HgCre7OoPAhaLuo8D4ZLec0uzzIK1Q4JcI1a6g5aOZ82+SutmkDgCNCAfNVa/wCOkrj+FrvGrm/QKeuWbFE0948iQlmsFI5+F/S2q2rvX4zgk6ovNUWfB9Hk9oiKDoIiIAiIgCIiALw8r0VhnfQH957kJSyVnbO9DHFhZ/EecDANanJxHcCAOblyXby8gxrbsiPZjOO0uH+ZPrgrvazId4/CrXtdf4ifJaQQTF91ADmHTGv3lN4b2n+DRvXJJHEAkmrnEkk5kk5kk7yjWBKrdevEwWmTcFqFZHleChB4K+I5S2zGz89tnbBA3E45kn2GNGsjzuaPU5DNAeLjuma1SthgjL5HaNGgG97zo1o3kr9BbA9HUFgAlkpNaqZy07MdfdhadOGI5nkDRS+xmyMF3Q9XEMT3UMkxAxyuHyaKmjd3M1JsCAIiIAiIgPMjA4FrhUEEEcQciF+a7rusi1thoR963I50AcDrvyX6UcVzU7KuivV0+RhcHSMPB5oCwjkSSDwI4FdwWWZdrliqX48dDevY4YbQ/gHU8AGj1qqh0eXkbLbWxkjqbT2NchIKmM+JJbT8fJWXby2dTZeyKl7wKfhHacuTWy2gPEkVQWua8AilHtIcPUBd2yyzB8Oo3IyfN/75neL7p1tDvi9ceSz7JvrERweR6NP1UXf84ke1zcw6Fjh3PfUeilNlmUY8fj/4sP1U5+nj31nn0yf/AE2l2+C9CeRF8VR9IZURFyWhERAEREAREQHlyhdpLd1ULnDWlB+Z2Q8sz4KZeVznpNvbq2UB0Bd/MeyzypXxVkFlmvZK1KeZcFq+45dtPbetmwA9iGo73k9s+YDe5gVdnfUrZkNG8zmVoyLhvLKLZuUm2Y3LG8r2SvMUZe4NAJJIAAFSSTQAAaknKigrNu47omtUzIIWYpHmgGg5ucdzQMyV+nNidkobugEUfakdQyy0oZHfRgzAbu7ySYvox2Jbd8GOQA2mUDrDr1bdRC08BqTvPIBXVAEREAReZZGtBc4hrRq4kADvJUBaduLtZWtriNNcFZaf6YKAsKKs2bb+7H6WuMfnDox5vaApv/1KExGZsjHRgEl7XB7aDgW6lAZ5CoC1z45TTRvZHfv9a/0qo23bO2iRz4zF1da9U9nst5SNINacaiqXdtZZ8GIvwOcKjGDqcgSRUZalaad3VtnmfEFN4UU2uLx2EF0mXg50zWszbGKEDeTrlv8A7qiPla8EjdqN4PMahW7aGRj55TG4OZiIa4GocBkDVTXRzcFmmlmfNCx+FjaYhUCpNajQ6b1TJ5Zppr6OtJk5s/GZLLZn64YIGnuaCR51HmrhdEdG95PpRv8AxURE4BhIAaC4kNAoGsbk1oA0oGjJWKxx4WtB1AFe/f6ruawkjy9hrjK+Vi69f29P4Z18XpFUe3g9IiKDsIiIAiIgCIvhQGKY5fvVcJ6Tbf1k5YDkXH+lvZb6Art14zYGOd8LS7yBPzovzhtHaMU7z8Ip+/GqtWkWbavlok+eF5vwRC2p9SVrEL1IHE0a0u48PNYTiBo5pB5/Q71UY2eXhdj6E9itLwnbxEDSN+jpjXxDfE8CqL0e7LOt9rbGaiJvalcMqMG4H4nHsjvJ3L9NQQtY1rGNDWtAa1oyDWgUAA3AAIQe0ReZJA0FziAACSTkABmSTwQCSQNBc4gNAqSTQADUknQLm+1nSaGVZZG13GdzSW//AFs397suRURt7teZzgbUQA5DQvO57/o3d36Vy5tm3TDrpnmOz1y+OQcGjhX3vLipjFyeEcymorLI212u1W6ShfJaHa9vNrOY91g7qLDabCyL2ndY/gw0Y3kZCKu7gPFXG1yAM6qJoji+Aau5vO8qv2uEVpv+Q4ldPC0Wpyt6Wr0Iex3i1jqPgYRXItB6xp4gvJr3FWS6omDE+N7i1wALS0MIoa0eABWmWoWlFZ2sFQM97t/9lr3BaDjlO6tPLX1JXO8zrdjxwbu0ttwxYBq/L+Ua/QeK0Lns4dF28wTlnSnEhaN4TmaYkaVwt7gdfHVTsTQ1oaNAKKDo0jZzG6kZJqKkGmVCB41qfJW3Yy/YYWzMkdgklwNaCCAQMZeMRyBNQACd6rEDql7uJwjubl/uxHxWtb5RhNdKfJdReHkqtr34OPM7VYe3Ixu4ZnubQk/1Fo8VaWBcd6INoni0/ZJBiD4+w7UxujBc6P8AIau7iOeXZQF3bPeeUU7Ls3QpiiL6iqNQREQkIiIAiIgC+FfV8KAg9qpsNmlP4QP6nAL813jaKue7iSfqu/dI97wwwdXI+j5S0MaA5xNHEk9kGgy1K4XarGIm1dm4jwHd+q7b+U1ykuhilzfhH/TBHKGxgjhXLUkpbQHsB35d4rrX97lGyyVSGRzSHNJBBqCMiCMwQeK4Mh+lejbZkWGxta4Ulko+TiCR2Y/5R6l3FWtcBuHpdt8FGzhlpZxd2JfCRoofFpPNdW2T29sVvo2N5ZNT+DJRr+eA6PH5TXiAgLQucdJG0lcVljOTf4hHvOHuDk3U88t2dp2zv37JZyWn719WxjgaZvpwaPUjiuL3dYzbJwyrsI7Ujt7W953u0HidylLLwiG0llm5cF0Cb/EWj+AytGnSUg6H8Ipnx04qXtdtMpxHJo9lvAcacfkl62hpIhjAEcdBQaZaNHIKPtdqbG0vccgPPgBzV9mK1uLj1+hlqTtl0kuHUvP0/fIxXnbQwcXHQfU8goyHiTUnMniow2l0jy92p3bgNwHJb7ZA1pc4hrRq46DlxJ5DNZzWLymwxuPLz5KHsriyLXN2Ve/U/visd7W4TFoY1wa01LnGhf8AyDIDfvK+OeCQB3AU88v3ogN26Ie0XcMh3/8Aj5qRtkxaxxGZAy793qvFigcGgYXd5oM/E19FsOiPD5fqgNOGZuEBpBDQBzy4qPt0lSBu1PcN3iaDxWxb7ODnm124jVaNuYG+9iqGmvDKtPMn0QHQugy6sdontTtImdW3m+Qhzj3hrR/qLtKqfRdc/wBmu2EEUfKDM/KhrJm0HmGYG/yq2IAiIgCIiAIiIAiIgC8yPDQXOIDQCSTkABmSTwXpc86Xb8MccdlYaGWrn8cAIAb3ONf6eaApW1t4YphK92J05Lw6nswhxbDFGDpl2jxJVe2nzaDSnH9FJbYtDZLIRr9naK7mhp1781o3u3FEOFFZYsSwV0y3ob3PPiVBxWEzUKzSDNZLNdrpGuc2mRp6A/Vcxi5PCOpzjBZkz5FagVmaAaFpIINQQaEEZggjQjiou0RPjNHCnyW7coLn6Ehvad3blDWNGSmmsouNtvme0Rxme0F8sbcILqYsNa/zHQE6mgqrVYYTZLKAadfNm7kSNO5o9aqu7N2SG02lrhUdUOsdwq0ijT45/wApUvbLX1sjn7tG93HxV9XyRc33GW/Nk1Uvy/wfGNoKKpX/AHl1kmBp7DD5u3nw081KbQXl1bMLT235A8BvcqgXYRU7lnbyaksLCJSGRrW4nVppQauO5rRx+WqzNskkpDpMqeyweywcuJ4nUrzcdlMpEjh2Rkwbhxd3lTVumDAGj2j/ANo4/ohJGiwCtB48v7qeu252NLGveyziVjnxSzdlkuEaNdz+o4isU69orK2OWkVpe4vabK8O7NeyHyHfXOgFeKw2C75ZQw2qR72sJMcbnEtjDtQOGmiJZOJN8ETFnv2xERlkU82OGRsrQCHQzD+G+Mto0hx3Emg4rHar3rGf8E4P+zsaC2tPtLXjFJRrq9WWVqNSfNbTA1ooAAB3ABYDeEenWsrwDhVdYK+jzxbNG2WmCUydU40D5KMfk8RMa1wkcCAWg1LQHZmgzrkq1eDaVCm77ja7PQ8Rw+E01bloq9aZiWuJ1bmfXL0RoVqUHhvK/p+rLimx2aB/xQxO842n6reWlcsHV2eBh1ZFG3+ljR9FurkvCIiAIi1bdeEMIBlkZGDkMTgK91dUBtIsVmtLJG4o3te34muDh5hZUAREQBcS6V58V4kfBHE3zq//AJrtq4N0oSj/ANTmoa0EfgREyoQGLbiIfZLFNTIAA88UYcPVqh43l0Xa1IybwHDvVovWMy3O3DmYwD/ouIP+1UW7pqanE8+TR+quvWqfMzbM/lceTIm1soVvbNT0e5nxCvi0/wD69FjvGPMrRss/VyNfwOfccj6FRTPcmpHe0V9JVKJbbdYWStIcFCXex9mc4Mo4k5g7xuH74qxQvqtK7JGyziGRmTnuOOtCGirjn3Ardt0U1HC1Z5fwyck5JvRIs0LxDY2NDQ2WftvpqGnQE/loO8laL7QGtJJoAK+AWO8rUXyF/u+y3k1uVOSg75tVaRjvd9B9fJYbpLO6uCPT2eLxvy4vX0RH2u0GR5ed+g4DcFqzx4i1vE+g1+a2WtWu2T70/hAH1PqVUXlss9obHHXc0afIBQ9pvAsrKXUfUGu4HOgrupTLuK8ST4qDcM/HctK1NLpRGQWkfxWmhoWk0FRyIyHqh3FaORu3NZy55mlNZHef5u/RTVpvERjLNx0H1OWiinyUFeG5aTnk5nVTkrM9qtLpDV5ry90dwWFb10XNPaS4QxufgoXltDhBNAaEipyOQzNCsd8Xe6zyYHEnIEEsfGaHiyRrXA5HIhMkmu2QgU3cOHclhhD7REx2bXyMa4bqOe0HxIoPNYmnNb+ytlMtvsjANZ4vISNc7L8rXHwK6RDP1MURFwSEREBp3xeLLPC+Z+jBWm9xJo1o5kkDxXDLzvmWeV0spq47tzRua0bmj95rul6XdHaInQytxMdSoqQciCCCMwQQCuXbQdGtojq6yv61u5rgOsHLKgPr3ICj2y97TDNG+yvkjc0VLmaEu914zDhQA0IIzXddg78fbbDFaJGhr3YmuAqG1Y9zC4A5gHDWm6q/P09322OQxujlD3H+Hhdjfxwimfgrfs/fFvu5hf8AZJY4pKOdjieY6jLEdCw0yzpWg1oEB3FFz27elWzvH3jKc2OB9HUp5lTkG3lgd/mlvexx/wBoKAswX5kvq0GS0zvdq6WRx8XuNF+gGbW2E6WhniHD5hcH2ksR+12gxduN0r3MeCKFr3F4GZ3YqeCAtex0zX2J8Rzwvc2nEPAd83O8lzkhsD3sPae1xb5HLzVh2Xtb4HvEgpG9tCcQyc01bkDXe4eIWrtKIpJhLE9gq3C7dTDoRQVqQTXuWmTjKpa6oxwU47Q9NH1++8hLS8k55V3cFFytzUnJZ275B4An9FhfBGd7z3Ub86rMbDduG8Murccx7PMcO8fJbVknwyPBp72Hce2DX0JUUyKIEEilN5cV6ntIc5pbma5lXu9uCT4rgZo7NFWSkuElqiTs9ra0taw1Y6o7W4tB7NT3ZHdpmMho6kk1qcytSGStBuLnup4kf8ltqg0n14yNPLRRLC4OdUUJJNO/uUrVR1ryf30/RASdgjBFXNLm0LnNDsBLQM+1uyWtdtTieTUk0ryHrvOqzNp1b64fZyxGmeWnE0rUcAVju32B3n5oWy0hFfl+XkZbQ7OnBSFiujrGCjxjNMsi3tVoHEey7suJ190amijJdSs8N4uaACA4AUFci0Z+y4ZjVCon7jtP2FxdPHI4YhVrXHqpGEUcHNqAJG0xNLgQe0DSocInaW9m2mcyMibEygaxjQBRorm7DkXEkk+W5bNjvgVqXAGmGjwSHNoQAZAcQALnHOtK79+le8zCTQNxYySWgABpAIZVpo41Jq7U8kBoM4q+dC1z9ZeHXEAts8ZdWtTjkqxg5ZGU/wAqopbTLs5DE7EaDL3ar9CdFuz32SxNL2YZZz1r26YagYI/BtK/ic5WYxDPMjrLgiIqyQiIgCIiAVREQEReWy9hnNZbLC5x97AGv/rbR3qq/aeiu7Xey2aP8krj/vxK7ogOcydEFl9202keMZ/4BVXbzo5Nis/2iGWSVrXUkDgAWNOQeMO4HI94O4ruC8Twte1zHtDmuBa5pFQ5pFCCN4IKA/JgNdfmpW57LBKKOB6waiuRHxN5fLyJmekDYx9glq0F1nefu364d/VPPxDOh94CutVUmuIIIJBGYI1B5KyqahLMllFO0VyshiMmnzMt6WF8JJzcwnJ2XZ5O/VaTnVyqrLYr1bIMEtA45V9x/wCh5eS0byuEtq6L+jd4Hd3LVZsymt+nVcuRio22UJdFtCw+fUys2iz0zC8QWgtNfQ6HkVIHXCQQeB1WvNACVh4Hp8SSja0jE3TTuHCi91Ubd8hjdxadR9VKPbShGYOhQHmq1rbHWhWyvhQCzuq2mdHAtNG4iajJoHM0GSxWBxAcw6tJ3U30OXeCvUQw5bty+SWc/wARmZAdibvLY42uc8k8SXHwUpZLPujjrRleyqxOCytlB5EEgg5UI1C+/bXN+E/maHeVUwVGKKJzjRoJPACpWcMDCG1DpTu1bHxLiNSOG5Z8Fqe11SIo2gOcKNiq1xoC1mTn+HAq2bDbDvthJZjisJpjlcA2WfD7sWoDak9oZCu8jKyNeNZ8CN7qRn6L9jvtMwmlax1ngfXrMJraJdQypzLGmhdxIA407qsFgsUcMbIomBkbAGtYNGgbv7rOuJy3nklLAREXJIREQBERAEREAREQBERAYLfYo5o3RSsD43ijmnMEfrz3LiW2nRlPZi6SzB00GtBnNGODmj2x+JufEb13REB+Sy3cVu2K8nx5Hts4H2h+V30Pov0Vfex9htRLprOwvOsjaxvPe5lC7xqub7S9EkzKvsb+tbr1TyGyDk1+TX+OHxXcLJQeYsrtphbHdmsopxjhtAoKE8Dk9vOmviMlE2q4ZG5sOMcDk7z0K+2+xSQvwSxvjeNz2ljhzbWh8Qtm7rZaXObHGDK4mgaWlzjyBbmfGq1vaKrV9WOvNe/UwLZb6H9CWVyfv0Ixl2Sk06t1fIeZyXSdh+iySaJ0lqkMbHj7uNoBdXdKSdByGvdStp2N2FkaWzWzBUZiBvaAPGRxyP5QO87l0NZrFWtINs10u562JLsR+atqtlLRYZMMrasJ7ErfYf3fC78Jz7xmoBy670zX9iAsUbyKHFLlkXUa6NoNc6VJI44c9VT9m9g7VbY5Hx4GhlAHPq1sj97WkA6ClTSmY8KjQU8ryZ6V5gjwIoR5EhXR/RdemLCIGU+LrY8Pf7VfRWTZzoXzD7dMCP8Aow1oeTpiAacmgHmgKlspY7Zb5KxWaOcMlbI+SUBrDhi6owuk3h7cNWipqAVabB0cXmMDf8FEGxyROfV0jpI5NzwWdotBIa6oIG9ddsFijhjbFExscbBRrGijQOQWwrFbNENZKFcfRdZoyx9rkfbJGANaJMoWhugEdSXAcHEjkFfGigoMgMgNwHAL6i4bb4khERQAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAw2uyRytwyMY9vwvaHDyIWC77os8FepgiirqWMawnvIC3UQBRl/Xl1MZw5vIIbp2cj2jyB81JqNvK78ZrRAchbcEtpmwirnPOZOdK6vceA1XY7muuKzQthiBDG11zJJNS5x3kkrHdN1MhBIAxnU8q1oOSkUAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB//Z">
+<div class="card-content">
+<h3>Pro Gaming Headset</h3>
+<p>Immersive surround sound with noise cancellation mic.</p>
+<div class="price">$89.99</div>
+<button onclick="addToCart('TBOX Pro Gaming Headset', 89.99)">Buy Now</button>
+</div>
+</div>
+
+<!-- Gaming Monitor -->
+<div class="card">
+<img src="https://image.benq.com/is/image/benqco/monitor-what-is-ps5-vrr-01?$ResponsivePreset$&fmt=png-alpha">
+<div class="card-content">
+<h3>4K Gaming Monitor</h3>
+<p>144Hz refresh rate with ultra-low response time.</p>
+<div class="price">$299.99</div>
+<button onclick="addToCart('TBOX 4K Gaming Monitor', 299.99)">Buy Now</button>
+</div>
+</div>
+
+<!-- Gaming Laptop -->
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/71d1kjcqTGL._SX679_.jpg">
+<div class="card-content">
+<h3>TBOX Gaming Laptop</h3>
+<p>RTX powered performance for competitive gaming.</p>
+<div class="price">$1199</div>
+<button onclick="addToCart('TBOX Gaming Laptop', 1199.99)">Buy Now</button>
+</div>
+</div>
+
+<!-- VR Headset -->
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Apple_Vision_Pro_with_Solo_Knit_Band.jpg/500px-Apple_Vision_Pro_with_Solo_Knit_Band.jpg">
+<div class="card-content">
+<h3>TBOX VR Headset</h3>
+<p>Experience immersive virtual reality worlds.</p>
+<div class="price">$3,499</div>
+<button onclick="addToCart('TBOX VR Headset', 349.99)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+
+    <!-- IMAGE SLIDER -->
+    <div class="slider">
+    <img src="https://hgworld.in/wp-content/uploads/2022/05/xbox-series-2.jpg" class="slide active">
+    <img src="https://m.media-amazon.com/images/I/71k-1plH95L._SL1500_.jpg" class="slide">
+
+    </div><div class="card-content">
+        <h3>TBOX Elite Pro Controller</h3>
+        <p>Premium customizable controller with adjustable triggers, interchangeable thumbsticks, and ultra-fast response time.</p>
+        <div class="price">$149.99</div>
+        <button onclick="addToCart('TBOX Elite Pro Controller', 149.99)">Buy Now</button>
+    </div>
+    
+
+</div>
+
+<div class="card">
+    <img src="https://m.media-amazon.com/images/I/71hZD6gYMGL._SL1500_.jpg">
+    <div class="card-content">
+        <h3>TBOX RGB Gaming Keyboard</h3>
+        <p>Mechanical gaming keyboard with customizable RGB lighting, anti-ghosting keys, and ultra-durable build quality.</p>
+        <div class="price">$99.99</div>
+        <button onclick="addToCart('TBOX RGB Gaming Keyboard', 99.99)">Buy Now</button>
+    </div>
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+© 2026 TBOX Devices | Built by Tanush
+</footer>
+
+</body>
+</html>

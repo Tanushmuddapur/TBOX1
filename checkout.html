@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TBOX Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+body{
+background:#0e0e0e;
+color:white;
+}
+
+.navbar{
+background:#111;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#00ff00;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+max-width:1100px;
+margin:40px auto;
+padding:20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.section{
+background:#1a1a1a;
+padding:25px;
+border-radius:10px;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:none;
+border-radius:5px;
+}
+
+.order-item{
+margin-bottom:10px;
+}
+
+.total{
+margin-top:15px;
+font-size:20px;
+color:#00ff00;
+font-weight:bold;
+}
+
+.pay-btn{
+width:100%;
+padding:12px;
+background:#00ff00;
+border:none;
+font-weight:bold;
+cursor:pointer;
+border-radius:5px;
+margin-top:10px;
+}
+
+.pay-btn:hover{
+background:#00cc00;
+}
+
+@media(max-width:900px){
+.container{
+grid-template-columns:1fr;
+}
+}
+
+.marquee-box{
+    grid-column:1 / -1;
+    margin-top:30px;
+    background:#111;
+    padding:10px;
+    border-radius:20px;
+    box-shadow:0px 8px 15px #00ff00;
+    font-weight:bold;
+    font-size:18px;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">TBOX CHECKOUT</div>
+<a href="addtocart.html" style="color:white;text-decoration:none;">← Back to Cart</a>
+</nav>
+
+<center><div class="container" style="box-shadow: 0px 8px 20px #00ff0035; padding: 20px; margin: 20px; border-radius: 10px;">
+
+<!-- Billing Details -->
+<div class="section" style="box-shadow: 0px 8px 20px #00ff00; padding: 20px; margin: 20px; border-radius: 10px;">
+<h2>Billing Details</h2>
+
+<form id="checkoutForm">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="text" placeholder="Address" required>
+<input type="text" placeholder="City" required>
+<input type="text" placeholder="ZIP Code" required>
+<input type="text" placeholder="Card Number" required>
+<input type="text" placeholder="Expiry Date (MM/YY)" required>
+<input type="text" placeholder="CVV" required>
+
+<button type="submit" class="pay-btn">Complete Payment</button>
+</form>
+</div>
+
+<!-- Order Summary -->
+<div class="section" style="box-shadow: 0px 8px 20px #00ff00; padding: 20px; margin: 20px; border-radius: 10px;">
+<h2>Order Summary</h2>
+
+<div id="order-items"></div>
+<div class="total" id="order-total"></div>
+
+</div>
+
+<div class="marquee-box">
+    <marquee behavior="scroll" direction="right" scrollamount="6">
+        🌟 Thank You For Shopping With TBOX! Visit Again! 🌟
+    </marquee>
+</div>
+
+</div></center>
+
+<script>
+function loadOrder(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("order-items");
+let total = 0;
+
+container.innerHTML = "";
+
+if(cart.length === 0){
+container.innerHTML = "<p>Your cart is empty.</p>";
+document.getElementById("order-total").innerHTML = "";
+return;
+}
+
+cart.forEach(item=>{
+let itemTotal = item.price * item.quantity;
+total += itemTotal;
+
+container.innerHTML += `
+<div class="order-item">
+${item.name} (${item.quantity}) - $${itemTotal.toFixed(2)}
+</div>
+`;
+});
+
+document.getElementById("order-total").innerHTML =
+"Total: $" + total.toFixed(2);
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+alert("Payment Successful 🎉");
+
+localStorage.removeItem("cart");
+
+window.location.href = "success.html";
+});
+
+loadOrder();
+</script>
+
+</body>
+</html>
